@@ -391,7 +391,7 @@
   <script>
     const SUPABASE_URL = "https://gumtdqwzdskbjxzijnto.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd1bXRkcXd6ZHNrYmp4emlqbnRvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDE2MjM3NTQsImV4cCI6MjA1NzE5OTc1NH0.zno3altfa1KUgDhSp-HPy3LsjD3v2WHCL9wr7RYkF50";
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let DadosCompletos = [];
 
@@ -411,7 +411,7 @@
         const from = page * pageSize;
         const to = from + pageSize - 1;
 
-        const { data, error } = await supabase
+        const { data, error } = await supabaseClient
           .from('z1lista_associados')
           .select('*')
           .neq('franquia', 'OUTRA BASE') // Filtro de Franquia e CNPJ Não zuado
@@ -525,3 +525,4 @@
   </script>
 </body>
 </html>
+
